@@ -4,53 +4,41 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Task Dashboard</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <header>
+        <h1>Student Task Dashboard</h1>
+        <p>Organize your study plan with clarity and speed.</p>
+    </header>
 
-<header>
-    <h1>Student Task Dashboard</h1>
-</header>
+    <main class="container">
+        <section class="panel">
+            <form id="taskForm" class="task-box">
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Enter a new task"
+                    autocomplete="off"
+                    maxlength="80"
+                >
+                <button type="submit" id="addBtn">Add Task</button>
+            </form>
 
-<main class="container">
+            <ul id="taskList" class="task-list" aria-live="polite"></ul>
 
-    <div class="task-box">
-        <input
-            type="text"
-            id="taskInput"
-            placeholder="Enter a new task">
+            <div class="statistics">
+                <p>Total Tasks: <span id="total">0</span></p>
+                <p>Completed: <span id="completed">0</span></p>
+                <p>Remaining: <span id="remaining">0</span></p>
+            </div>
+        </section>
+    </main>
 
-        <button id="addBtn">Add Task</button>
-    </div>
+    <footer>
+        <p>Frontend Challenge</p>
+    </footer>
 
-    <ul id="taskList">
-
-    </ul>
-
-    <div class="statistics">
-
-        <p>Total Tasks:
-            <span id="total">0</span>
-        </p>
-
-        <p>Completed:
-            <span id="completed">0</span>
-        </p>
-
-        <p>Remaining:
-            <span id="remaining">0</span>
-        </p>
-
-    </div>
-
-</main>
-
-<footer>
-    <p>Frontend Challenge</p>
-</footer>
-
-<script src="script.js"></script>
-
+    <script src="script.js"></script>
 </body>
 </html>
