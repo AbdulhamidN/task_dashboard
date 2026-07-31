@@ -109,6 +109,15 @@ button:hover {
     color: #64748b;
 }
 
+.complete-btn {
+    background: #10b981;
+    padding: 8px 12px;
+}
+
+.complete-btn:hover {
+    background: #059669;
+}
+
 .delete-btn {
     background: #ef4444;
     padding: 8px 12px;

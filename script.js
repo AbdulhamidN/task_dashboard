@@ -8,9 +8,10 @@ const remainingEl = document.getElementById("remaining");
 let tasks = [];
 
 function updateStatistics() {
+    const completedCount = tasks.filter((task) => task.completed).length;
     totalEl.textContent = tasks.length;
-    completedEl.textContent = 0;
-    remainingEl.textContent = tasks.length;
+    completedEl.textContent = completedCount;
+    remainingEl.textContent = tasks.length - completedCount;
 }
 
 function renderTasks() {
@@ -27,10 +28,17 @@ function renderTasks() {
 
     tasks.forEach((task, index) => {
         const listItem = document.createElement("li");
-        listItem.className = "task-item";
+        listItem.className = `task-item${task.completed ? " completed" : ""}`;
 
         const taskText = document.createElement("span");
         taskText.textContent = task.text;
+        taskText.className = "task-text";
+
+        const completeButton = document.createElement("button");
+        completeButton.type = "button";
+        completeButton.className = "complete-btn";
+        completeButton.textContent = task.completed ? "Completed" : "Complete";
+        completeButton.dataset.index = index;
 
         const deleteButton = document.createElement("button");
         deleteButton.type = "button";
@@ -39,6 +47,7 @@ function renderTasks() {
         deleteButton.dataset.index = index;
 
         listItem.appendChild(taskText);
+        listItem.appendChild(completeButton);
         listItem.appendChild(deleteButton);
         taskList.appendChild(listItem);
     });
@@ -54,7 +63,7 @@ function addTask() {
         return;
     }
 
-    tasks.push({ text: taskText });
+    tasks.push({ text: taskText, completed: false });
     taskInput.value = "";
     taskInput.focus();
     renderTasks();
@@ -65,12 +74,22 @@ function deleteTask(index) {
     renderTasks();
 }
 
+function toggleComplete(index) {
+    tasks[index].completed = !tasks[index].completed;
+    renderTasks();
+}
+
 taskForm.addEventListener("submit", (event) => {
     event.preventDefault();
     addTask();
 });
 
 taskList.addEventListener("click", (event) => {
+    if (event.target.classList.contains("complete-btn")) {
+        const index = Number(event.target.dataset.index);
+        toggleComplete(index);
+    }
+
     if (event.target.classList.contains("delete-btn")) {
         const index = Number(event.target.dataset.index);
         deleteTask(index);
