@@ -1,41 +1,77 @@
 # Student Task Dashboard
 
-## Objective
+A responsive task management web application developed using **HTML**, **CSS**, and **JavaScript** as part of the Frontend Git, GitHub & JavaScript Challenge Assignment.
 
-Complete the application using HTML, CSS, JavaScript, Git, GitHub, teamwork workflow, and responsive design.
+## Features
 
-## Requirements
+-  Add new tasks
+-  Delete tasks
+-  Mark tasks as completed
+-  Display total number of tasks
+-  Display completed tasks
+-  Display remaining tasks
+-  Responsive user interface for different screen sizes
 
-- Add Task
-- Delete Task
-- Mark Task as Completed
-- Display Total Tasks
-- Display Completed Tasks
-- Display Remaining Tasks
+## Technologies Used
 
-## Git Instructions
+- HTML5
+- CSS3
+- JavaScript (Vanilla)
+- Git
+- GitHub
 
-1. Clone this repository.
+## Project Structure
 
-2. Create a new branch:
-
-```bash
-git checkout -b feature-yourname
+```
+student-task-dashboard/
+│── index.html
+│── style.css
+│── script.js
+│── README.md
 ```
 
-3. Commit your work regularly.
+## Getting Started
 
-4. Pull the latest changes.
+1. Clone the repository:
 
-5. Resolve any merge conflicts.
+```bash
+git clone <repository-url>
+```
 
-6. Push your branch.
+2. Navigate to the project directory:
 
-7. Create a Pull Request.
+```bash
+cd student-task-dashboard
+```
 
-## Submission
+3. Open `index.html` in your preferred web browser.
 
-Submit:
+No additional installation or dependencies are required.
 
-- GitHub Repository Link
-- PDF Report
+## Git Workflow
+
+This project demonstrates the following Git concepts:
+
+- Repository management
+- Feature branch workflow
+- Merge conflict resolution
+- Meaningful commit history
+- GitHub repository management
+
+## Assignment Requirements Completed
+
+- ✔ Add Task feature
+- ✔ Delete Task feature
+- ✔ Mark Task as Completed
+- ✔ Task statistics (Total, Completed, Remaining)
+- ✔ Responsive design
+- ✔ Meaningful Git commits
+- ✔ GitHub repository with feature branch
+
+## Author
+
+**Abdulhamid Nuri**
+
+## License
+
+This project was developed for educational purposes as part of a frontend development assignment.
