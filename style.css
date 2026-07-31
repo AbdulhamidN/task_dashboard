@@ -7,32 +7,36 @@
 
 body {
     min-height: 100vh;
-    background: linear-gradient(135deg, #eff6ff, #f8fafc);
+    background: linear-gradient(135deg, #eef4ff, #f8fafc);
     color: #0f172a;
 }
 
 header {
-    background: linear-gradient(90deg, #2563eb, #1d4ed8);
+    background: linear-gradient(90deg, #2563eb, #3b82f6);
     color: white;
     text-align: center;
-    padding: 28px 20px;
+    padding: 32px 20px;
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 8px;
 }
 
 header p {
     margin-top: 8px;
-    opacity: 0.9;
+    opacity: 0.95;
 }
 
 .container {
-    width: 90%;
-    max-width: 760px;
-    margin: 30px auto;
+    width: min(92%, 780px);
+    margin: 30px auto 40px;
 }
 
 .panel {
     background: white;
-    border-radius: 16px;
-    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    border-radius: 18px;
+    box-shadow: 0 14px 35px rgba(15, 23, 42, 0.08);
     padding: 24px;
 }
 
@@ -46,27 +50,29 @@ input {
     flex: 1;
     padding: 12px 14px;
     border: 1px solid #cbd5e1;
-    border-radius: 8px;
+    border-radius: 10px;
     outline: none;
+    font-size: 1rem;
 }
 
 input:focus {
     border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
 button {
-    padding: 12px 18px;
+    padding: 12px 16px;
     background: #2563eb;
     color: white;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
-    transition: background 0.2s ease;
+    transition: transform 0.2s ease, background 0.2s ease;
 }
 
 button:hover {
     background: #1d4ed8;
+    transform: translateY(-1px);
 }
 
 .task-list {
@@ -83,7 +89,7 @@ button:hover {
     background: #f8fafc;
     border: 1px solid #e2e8f0;
     padding: 12px 14px;
-    border-radius: 10px;
+    border-radius: 12px;
     gap: 10px;
 }
 
@@ -102,6 +108,7 @@ button:hover {
 
 .task-text {
     word-break: break-word;
+    font-weight: 500;
 }
 
 .task-item.completed .task-text {
@@ -140,7 +147,7 @@ button:hover {
     margin-top: 22px;
     background: #f8fafc;
     padding: 16px 18px;
-    border-radius: 10px;
+    border-radius: 12px;
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
@@ -149,11 +156,30 @@ button:hover {
 
 .statistics p {
     font-weight: 600;
+    color: #334155;
 }
 
 footer {
     text-align: center;
-    margin-top: 28px;
-    padding: 15px;
+    padding: 15px 20px 30px;
     color: #475569;
+}
+
+@media (max-width: 600px) {
+    .task-box {
+        flex-direction: column;
+    }
+
+    .task-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .statistics {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
 }
